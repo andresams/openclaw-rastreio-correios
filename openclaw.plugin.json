@@ -1,0 +1,30 @@
+{
+  "id": "rastreio-correios",
+  "name": "Rastreio Correios",
+  "description": "Acompanha encomendas dos Correios: guarda os códigos de rastreio, consulta o status e arquiva o que já foi entregue.",
+  "version": "0.2.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": [
+      "rastreio_add",
+      "rastreio_remove",
+      "rastreio_list",
+      "rastreio_check"
+    ]
+  },
+  "categories": [
+    "productivity"
+  ],
+  "recommendedPrompts": [
+    "Acompanhe o código AA123456785BR, é o livro que comprei.",
+    "Como estão minhas encomendas?",
+    "Consulta agora o rastreio do meu pedido."
+  ]
+}

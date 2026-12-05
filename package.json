@@ -1,0 +1,59 @@
+{
+  "name": "@andresams/rastreio-correios",
+  "version": "0.2.0",
+  "description": "Plugin do OpenClaw que acompanha encomendas dos Correios pelo linkcorreios e avisa no chat quando o status muda.",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "correios",
+    "rastreamento",
+    "encomendas"
+  ],
+  "license": "MIT",
+  "author": "Andresa Martins (https://github.com/andresams)",
+  "homepage": "https://github.com/andresams/openclaw-rastreio-correios#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andresams/openclaw-rastreio-correios.git"
+  },
+  "bugs": {
+    "url": "https://github.com/andresams/openclaw-rastreio-correios/issues"
+  },
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "plugin:build": "npm run build && openclaw plugins build --entry ./dist/index.js",
+    "plugin:validate": "npm run build && openclaw plugins validate --entry ./dist/index.js",
+    "test": "vitest run --config ./vitest.config.ts",
+    "check": "node dist/check.js"
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "openclaw": ">=2026.5.17"
+  },
+  "dependencies": {
+    "typebox": "^1.1.38"
+  },
+  "devDependencies": {
+    "openclaw": "2026.12.1",
+    "typescript": "7.0.2",
+    "vitest": "^3.2.0",
+    "@types/node": "^24.0.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.5.17"
+    },
+    "build": {
+      "openclawVersion": "2026.12.1"
+    }
+  }
+}
